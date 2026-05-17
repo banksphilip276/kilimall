@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kilimall - Affordable Online Shopping in Kenya</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --red: #e8233a;
+    --red-dark: #c01a2e;
+    --red-light: #fff0f2;
+    --orange: #ff6600;
+    --yellow: #ffd700;
+    --green: #1a8a3a;
+    --bg: #f5f5f5;
+    --white: #ffffff;
+    --text: #222222;
+    --muted: #666666;
+    --border: #e0e0e0;
+    --radius: 6px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  a { text-decoration: none; color: inherit; }
+  img { display: block; max-width: 100%; }
+  button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+  /* TOP BAR */
+  .topbar { background: #1a1a2e; color: #ccc; font-size: 12px; padding: 6px 0; }
+  .topbar-inner { max-width: 1200px; margin: 0 auto; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; }
+  .topbar a { color: #ccc; margin: 0 10px; }
+  .topbar a:hover { color: white; }
+
+  /* HEADER */
+  header { background: var(--red); padding: 10px 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+  .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; gap: 16px; }
+  .logo { font-family: 'Nunito', sans-serif; font-size: 28px; font-weight: 800; color: white; letter-spacing: -1px; flex-shrink: 0; cursor: pointer; }
+  .logo span { color: var(--yellow); }
+  .search-bar { flex: 1; display: flex; height: 42px; border-radius: 4px; overflow: hidden; }
+  .search-bar input { flex: 1; border: none; padding: 0 14px; font-size: 14px; outline: none; font-family: inherit; }
+  .search-btn { background: var(--orange); color: white; border: none; padding: 0 20px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .search-btn:hover { background: #e55a00; }
+  .header-actions { display: flex; align-items: center; gap: 20px; color: white; }
+  .header-action { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; cursor: pointer; opacity: 0.9; }
+  .header-action:hover { opacity: 1; }
+  .header-action svg { width: 22px; height: 22px; }
+  .cart-badge { position: relative; }
+  .badge { position: absolute; top: -6px; right: -6px; background: var(--yellow); color: #111; font-size: 10px; font-weight: 700; border-radius: 50%; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; }
+
+  /* NAV */
+  nav { background: white; border-bottom: 2px solid var(--red); }
+  .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; overflow-x: auto; scrollbar-width: none; }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-item { padding: 10px 14px; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; border-bottom: 2px solid transparent; transition: all .2s; color: #333; }
+  .nav-item:hover, .nav-item.active { color: var(--red); border-bottom-color: var(--red); }
+  .nav-all-cat { background: var(--red); color: white; display: flex; align-items: center; gap: 6px; padding: 10px 16px; font-weight: 600; font-size: 13px; cursor: pointer; border-bottom: 2px solid transparent; }
+  .nav-all-cat:hover { background: var(--red-dark); }
+
+  /* MAIN LAYOUT */
+  .main { max-width: 1200px; margin: 0 auto; padding: 16px; }
+
+  /* HERO SECTION */
+  .hero { display: grid; grid-template-columns: 200px 1fr 180px; gap: 12px; margin-bottom: 20px; }
+
+  /* SIDEBAR CATEGORY */
+  .sidebar-cat { background: white; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .sidebar-cat-item { display: flex; align-items: center; gap: 10px; padding: 9px 14px; font-size: 13px; cursor: pointer; border-bottom: 1px solid #f0f0f0; transition: background .15s; }
+  .sidebar-cat-item:hover { background: var(--red-light); color: var(--red); }
+  .cat-icon-emoji { font-size: 18px; width: 28px; text-align: center; }
+
+  /* HERO BANNER */
+  .banner-slides { position: relative; height: 300px; overflow: hidden; border-radius: var(--radius); }
+  .slide { position: absolute; inset: 0; display: flex; align-items: center; padding: 32px 40px; opacity: 0; transition: opacity .6s; }
+  .slide.active { opacity: 1; }
+  .slide-1 { background: linear-gradient(135deg, #1a1a2e, #0f3460); }
+  .slide-2 { background: linear-gradient(135deg, #2d1b69, #11998e); }
+  .slide-3 { background: linear-gradient(135deg, #c0392b, #8e44ad); }
+  .slide-content { color: white; }
+  .slide-tag { background: var(--orange); color: white; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; display: inline-block; margin-bottom: 10px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .slide-title { font-family: 'Nunito', sans-serif; font-size: 30px; font-weight: 800; line-height: 1.1; margin-bottom: 8px; }
+  .slide-sub { font-size: 14px; opacity: 0.8; margin-bottom: 20px; }
+  .slide-price { font-size: 22px; font-weight: 700; color: var(--yellow); margin-bottom: 16px; }
+  .slide-price small { font-size: 13px; color: rgba(255,255,255,0.6); font-weight: 400; text-decoration: line-through; margin-left: 8px; }
+  .slide-btn { background: var(--red); color: white; padding: 10px 24px; border-radius: 4px; font-size: 14px; font-weight: 600; border: none; cursor: pointer; }
+  .slide-btn:hover { background: var(--red-dark); }
+  .slide-img-area { position: absolute; right: 30px; top: 50%; transform: translateY(-50%); font-size: 80px; opacity: 0.3; }
+  .dots { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: background .3s; }
+  .dot.active { background: white; }
+
+  /* SIDEBAR RIGHT */
+  .sidebar-right { display: flex; flex-direction: column; gap: 8px; }
+  .promo-card { background: white; border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow); text-align: center; cursor: pointer; transition: transform .2s; }
+  .promo-card:hover { transform: translateY(-2px); }
+  .promo-card .emoji { font-size: 28px; margin-bottom: 6px; }
+  .promo-card p { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .promo-card small { font-size: 11px; color: var(--muted); }
+
+  /* SECTION */
+  .section { background: white; border-radius: var(--radius); padding: 16px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; border-bottom: 2px solid #f0f0f0; padding-bottom: 12px; }
+  .section-title { display: flex; align-items: center; gap: 10px; }
+  .section-title h2 { font-family: 'Nunito', sans-serif; font-size: 18px; font-weight: 800; }
+  .flash-badge { background: var(--red); color: white; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 3px; }
+  .countdown { display: flex; align-items: center; gap: 4px; }
+  .count-block { background: #1a1a2e; color: white; font-size: 14px; font-weight: 700; padding: 4px 8px; border-radius: 4px; min-width: 32px; text-align: center; }
+  .count-sep { font-weight: 700; color: var(--red); }
+  .view-all { color: var(--red); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .view-all:hover { text-decoration: underline; }
+
+  /* PRODUCT GRID */
+  .product-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .product-card { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: white; cursor: pointer; transition: all .2s; position: relative; }
+  .product-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.12); transform: translateY(-2px); border-color: #ccc; }
+  .product-img { aspect-ratio: 1; background: #f9f9f9; display: flex; align-items: center; justify-content: center; font-size: 50px; overflow: hidden; position: relative; }
+  .discount-tag { position: absolute; top: 6px; left: 6px; background: var(--red); color: white; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 3px; z-index: 2; }
+  .wishlist-btn { position: absolute; top: 6px; right: 6px; background: white; border: 1px solid #eee; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 14px; opacity: 0; transition: opacity .2s; z-index: 2; }
+  .wishlist-btn.active { opacity: 1 !important; color: var(--red); border-color: var(--red); }
+  .product-card:hover .wishlist-btn { opacity: 1; }
+  .product-info { padding: 10px; }
+  .product-name { font-size: 12px; color: #333; line-height: 1.4; margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .product-price { font-size: 16px; font-weight: 700; color: var(--red); }
+  .product-price .old-price { font-size: 11px; color: #999; font-weight: 400; text-decoration: line-through; margin-left: 4px; }
+  .product-rating { display: flex; align-items: center; gap: 3px; font-size: 11px; color: #999; margin-top: 4px; }
+  .stars { color: #ffa000; font-size: 11px; }
+  .add-cart { width: 100%; padding: 6px; background: var(--red); color: white; border: none; border-radius: 3px; font-size: 12px; font-weight: 600; cursor: pointer; margin-top: 6px; opacity: 0; transition: opacity .2s; }
+  .product-card:hover .add-cart { opacity: 1; }
+
+  /* CATEGORY GRID */
+  .cat-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+  .cat-pill { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; transition: all .2s; background: white; text-align: center; }
+  .cat-pill:hover { border-color: var(--red); color: var(--red); box-shadow: 0 2px 8px rgba(232,35,58,0.12); }
+  .cat-pill-icon { font-size: 24px; }
+  .cat-pill-label { font-size: 10px; font-weight: 500; line-height: 1.3; }
+
+  /* BANNER ROW */
+  .banner-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+  .banner-item { border-radius: var(--radius); overflow: hidden; aspect-ratio: 2.2/1; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: white; transition: transform .2s; position: relative; text-align: center; line-height: 1.5; }
+  .banner-item:hover { transform: scale(1.02); }
+
+  /* TRUST BADGES */
+  .trust-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .trust-item { background: white; border-radius: var(--radius); padding: 14px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow); }
+  .trust-icon { font-size: 28px; flex-shrink: 0; }
+  .trust-text h4 { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+  .trust-text p { font-size: 11px; color: var(--muted); }
+
+  /* FOOTER */
+  footer { background: #1a1a2e; color: #aaa; padding: 40px 0 20px; margin-top: 30px; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 30px; }
+  .footer-brand { color: white; }
+  .footer-logo { font-family: 'Nunito', sans-serif; font-size: 24px; font-weight: 800; margin-bottom: 10px; }
+  .footer-logo span { color: var(--yellow); }
+  .footer-desc { font-size: 13px; line-height: 1.7; margin-bottom: 16px; }
+  .payment-icons { display: flex; gap: 8px; flex-wrap: wrap; }
+  .payment-icon { background: white; border-radius: 4px; padding: 4px 8px; font-size: 11px; font-weight: 700; color: #333; }
+  .footer-col h4 { color: white; font-size: 14px; font-weight: 700; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid #333; }
+  .footer-col a { display: block; font-size: 13px; color: #888; margin-bottom: 8px; cursor: pointer; }
+  .footer-col a:hover { color: white; }
+  .footer-bottom { border-top: 1px solid #333; padding-top: 16px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 20px; right: 20px; background: #1a1a2e; color: white; padding: 12px 20px; border-radius: 6px; font-size: 13px; transform: translateX(120%); transition: transform .3s; z-index: 9999; display: flex; align-items: center; gap: 8px; max-width: 320px; }
+  .toast.show { transform: translateX(0); }
+
+  /* SEARCH SUGGESTIONS */
+  .search-popular { display: flex; align-items: center; gap: 8px; max-width: 1200px; margin: 8px auto; padding: 0 16px; }
+  .search-popular span { font-size: 12px; color: rgba(255,255,255,0.7); flex-shrink: 0; }
+  .search-tag { background: rgba(255,255,255,0.15); color: white; font-size: 11px; padding: 2px 10px; border-radius: 20px; cursor: pointer; white-space: nowrap; }
+  .search-tag:hover { background: rgba(255,255,255,0.25); }
+
+  /* ==================== CART DRAWER ==================== */
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 500; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .overlay.open { opacity: 1; pointer-events: all; }
+
+  .cart-drawer { position: fixed; top: 0; right: 0; width: 400px; height: 100vh; background: white; z-index: 600; transform: translateX(100%); transition: transform .35s cubic-bezier(.4,0,.2,1); display: flex; flex-direction: column; }
+  .cart-drawer.open { transform: translateX(0); }
+  .drawer-header { background: var(--red); color: white; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .drawer-header h3 { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .drawer-close { background: rgba(255,255,255,0.2); border: none; color: white; width: 28px; height: 28px; border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .drawer-close:hover { background: rgba(255,255,255,0.35); }
+  .cart-items { flex: 1; overflow-y: auto; padding: 12px; }
+  .cart-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 12px; color: #999; }
+  .cart-empty-icon { font-size: 60px; }
+  .cart-empty p { font-size: 15px; font-weight: 600; color: #555; }
+  .cart-empty small { font-size: 13px; }
+  .cart-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f0f0f0; position: relative; align-items: flex-start; }
+  .cart-item-icon { font-size: 36px; background: #f9f9f9; border-radius: 6px; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-size: 12px; font-weight: 600; line-height: 1.4; margin-bottom: 4px; color: #333; }
+  .cart-item-price { font-size: 14px; font-weight: 700; color: var(--red); }
+  .cart-qty { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .qty-btn { width: 26px; height: 26px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; background: #f5f5f5; font-weight: 700; transition: background .15s; }
+  .qty-btn:hover { background: var(--red); color: white; border-color: var(--red); }
+  .qty-num { font-size: 14px; font-weight: 600; min-width: 20px; text-align: center; }
+  .cart-remove { position: absolute; top: 10px; right: 0; background: none; border: none; color: #bbb; font-size: 18px; cursor: pointer; }
+  .cart-remove:hover { color: var(--red); }
+  .cart-footer { border-top: 2px solid #f0f0f0; padding: 16px 20px; flex-shrink: 0; background: white; }
+  .cart-subtotal { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 13px; }
+  .cart-subtotal.total { font-size: 16px; font-weight: 700; color: var(--text); border-top: 1px solid #eee; padding-top: 8px; margin-top: 8px; }
+  .cart-subtotal span:last-child { color: var(--red); }
+  .checkout-btn { width: 100%; padding: 14px; background: var(--red); color: white; border: none; border-radius: 6px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 14px; transition: background .2s; }
+  .checkout-btn:hover { background: var(--red-dark); }
+  .continue-btn { width: 100%; padding: 10px; background: #f5f5f5; color: #333; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 8px; }
+  .continue-btn:hover { background: #eee; }
+
+  /* ==================== CHECKOUT MODAL ==================== */
+  .checkout-modal { position: fixed; inset: 0; z-index: 700; display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 20px; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .checkout-modal.open { opacity: 1; pointer-events: all; }
+  .checkout-modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: -1; }
+  .checkout-box { background: white; border-radius: 10px; width: 100%; max-width: 680px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.3); margin: auto; }
+  .checkout-header { background: var(--red); color: white; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; }
+  .checkout-header h2 { font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 800; }
+  .checkout-close { background: rgba(255,255,255,0.2); border: none; color: white; width: 30px; height: 30px; border-radius: 50%; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+  /* STEPS */
+  .checkout-steps { display: flex; background: #fafafa; border-bottom: 1px solid #eee; }
+  .checkout-step { flex: 1; padding: 14px; text-align: center; font-size: 12px; font-weight: 600; color: #999; border-bottom: 3px solid transparent; cursor: default; }
+  .checkout-step.active { color: var(--red); border-bottom-color: var(--red); }
+  .checkout-step.done { color: var(--green); }
+  .step-num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #ddd; color: white; font-size: 11px; margin-right: 6px; }
+  .checkout-step.active .step-num { background: var(--red); }
+  .checkout-step.done .step-num { background: var(--green; }
+
+  /* CHECKOUT BODY */
+  .checkout-body { padding: 24px; }
+  .checkout-section { display: none; }
+  .checkout-section.active { display: block; }
+  .form-group { margin-bottom: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  label { display: block; font-size: 12px; font-weight: 600; color: #555; margin-bottom: 5px; }
+  input[type=text], input[type=email], input[type=tel], select, textarea {
+    width: 100%; padding: 10px 12px; border: 1.5px solid #ddd; border-radius: 6px; font-size: 14px; font-family: inherit; outline: none; transition: border-color .2s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--red); }
+  textarea { resize: vertical; min-height: 60px; }
+  .form-note { font-size: 11px; color: #999; margin-top: 4px; }
+
+  /* ORDER SUMMARY IN CHECKOUT */
+  .order-summary { background: #fafafa; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  .order-summary h4 { font-size: 14px; font-weight: 700; margin-bottom: 12px; color: #333; }
+  .order-line { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; }
+  .order-line.total { font-weight: 700; font-size: 15px; border-top: 1px solid #ddd; margin-top: 8px; padding-top: 10px; color: var(--red); }
+  .order-item-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid #eee; }
+  .order-item-emoji { font-size: 24px; }
+  .order-item-details { flex: 1; font-size: 12px; }
+  .order-item-details strong { display: block; font-weight: 600; }
+  .order-item-price { font-weight: 700; color: var(--red); font-size: 13px; }
+
+  /* PAYMENT OPTIONS */
+  .payment-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .payment-option { border: 2px solid #ddd; border-radius: 8px; padding: 14px; cursor: pointer; text-align: center; transition: all .2s; }
+  .payment-option.selected { border-color: var(--red); background: var(--red-light); }
+  .payment-option:hover { border-color: #bbb; }
+  .payment-option-icon { font-size: 28px; margin-bottom: 6px; }
+  .payment-option-name { font-size: 13px; font-weight: 700; }
+  .payment-option-sub { font-size: 11px; color: #888; margin-top: 2px; }
+  .mpesa-box { background: #e8f5e9; border: 1px solid #a5d6a7; border-radius: 8px; padding: 14px; margin-top: 10px; }
+  .mpesa-box p { font-size: 13px; color: #2e7d32; font-weight: 600; margin-bottom: 8px; }
+  .mpesa-note { font-size: 11px; color: #555; line-height: 1.6; }
+  .card-box { background: #fafafa; border: 1px solid #ddd; border-radius: 8px; padding: 14px; margin-top: 10px; }
+
+  /* CHECKOUT ACTIONS */
+  .checkout-actions { display: flex; gap: 10px; margin-top: 20px; }
+  .btn-back { flex: 1; padding: 12px; background: #f5f5f5; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .btn-next { flex: 2; padding: 12px; background: var(--red); color: white; border: none; border-radius: 6px; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s; }
+  .btn-next:hover { background: var(--red-dark); }
+  .btn-next.green { background: var(--green); }
+  .btn-next.green:hover { background: #147a30; }
+
+  /* SUCCESS SCREEN */
+  .success-screen { text-align: center; padding: 20px 0; }
+  .success-icon { font-size: 64px; margin-bottom: 16px; }
+  .success-screen h3 { font-family: 'Nunito', sans-serif; font-size: 24px; font-weight: 800; color: var(--green); margin-bottom: 8px; }
+  .success-screen p { font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 4px; }
+  .order-ref { display: inline-block; background: #f0f0f0; padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; margin: 12px 0; color: #333; letter-spacing: 1px; }
+  .tracking-steps { text-align: left; background: #fafafa; border-radius: 8px; padding: 16px; margin: 16px 0; }
+  .tracking-step { display: flex; align-items: center; gap: 12px; padding: 8px 0; font-size: 13px; }
+  .tracking-dot { width: 12px; height: 12px; border-radius: 50%; background: #ddd; flex-shrink: 0; }
+  .tracking-dot.done { background: var(--green); }
+  .tracking-dot.current { background: var(--orange); box-shadow: 0 0 0 3px rgba(255,102,0,0.2); }
+
+  /* DELIVERY OPTIONS */
+  .delivery-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .delivery-option { border: 2px solid #ddd; border-radius: 8px; padding: 12px 16px; cursor: pointer; display: flex; align-items: center; gap: 12px; transition: all .2s; }
+  .delivery-option.selected { border-color: var(--red); background: var(--red-light); }
+  .delivery-option-icon { font-size: 24px; }
+  .delivery-option-info { flex: 1; }
+  .delivery-option-info strong { font-size: 13px; display: block; }
+  .delivery-option-info span { font-size: 11px; color: #888; }
+  .delivery-option-price { font-weight: 700; color: var(--red); font-size: 14px; }
+
+  /* COUPON */
+  .coupon-row { display: flex; gap: 8px; margin-bottom: 14px; }
+  .coupon-row input { flex: 1; }
+  .coupon-btn { padding: 10px 16px; background: #1a1a2e; color: white; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .coupon-btn:hover { background: #2a2a4e; }
+  .coupon-success { font-size: 12px; color: var(--green); font-weight: 600; margin-top: -8px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <a href="#">Seller Center</a>
+      <a href="#">Download App</a>
+      <a href="#">Help Center</a>
+    </div>
+    <div>
+      <a href="#">🇰🇪 Kenya</a>
+      <a href="#" onclick="showToast('👤 Sign In feature coming soon!')">Sign In</a>
+      <a href="#" onclick="showToast('📝 Register feature coming soon!')">Register</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo" onclick="showToast('🏠 Welcome to Kilimall!')">Kili<span>mall</span></div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search products, brands and categories..." />
+      <button class="search-btn" onclick="handleSearch()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        Search
+      </button>
+    </div>
+    <div class="header-actions">
+      <div class="header-action" onclick="openWishlistToast()">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span>Wishlist</span>
+      </div>
+      <div class="header-action cart-badge" onclick="openCart()">
+        <div style="position:relative;">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <div class="badge" id="cartCount">0</div>
+        </div>
+        <span>Cart</span>
+      </div>
+      <div class="header-action" onclick="showToast('👤 Please sign in to view your account')">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Account</span>
+      </div>
+    </div>
+  </div>
+  <div class="search-popular">
+    <span>Hot:</span>
+    <span class="search-tag" onclick="setSearch('Samsung phones')">Samsung phones</span>
+    <span class="search-tag" onclick="setSearch('Women shoes')">Women shoes</span>
+    <span class="search-tag" onclick="setSearch('Smartwatch')">Smartwatch</span>
+    <span class="search-tag" onclick="setSearch('Earphones')">Earphones</span>
+    <span class="search-tag" onclick="setSearch('Laptops')">Laptops</span>
+    <span class="search-tag" onclick="setSearch('Wigs')">Wigs</span>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-all-cat">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      All Categories
+    </div>
+    <div class="nav-item active">What's New</div>
+    <div class="nav-item">Flash Sale</div>
+    <div class="nav-item">Phones</div>
+    <div class="nav-item">Electronics</div>
+    <div class="nav-item">Fashion</div>
+    <div class="nav-item">Home & Kitchen</div>
+    <div class="nav-item">Beauty</div>
+    <div class="nav-item">Baby & Kids</div>
+    <div class="nav-item">Sports</div>
+    <div class="nav-item">Automotive</div>
+    <div class="nav-item" style="color:var(--red);font-weight:700;">🔥 Deals</div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="sidebar-cat">
+      <div class="sidebar-cat-item" onclick="filterCat('Phones')"><span class="cat-icon-emoji">📱</span> Phones & Accessories</div>
+      <div class="sidebar-cat-item" onclick="filterCat('Computers')"><span class="cat-icon-emoji">💻</span> Computers & Tablets</div>
+      <div class="sidebar-cat-item" onclick="filterCat('TV')"><span class="cat-icon-emoji">📺</span> TV, Audio & Video</div>
+      <div class="sidebar-cat-item" onclick="filterCat('Fashion')"><span class="cat-icon-emoji">👗</span> Women's Fashion</div>
+      <div class="sidebar-cat-item" onclick="filterCat('Men')"><span class="cat-icon-emoji">👔</span> Men's Fashion</div>
+      <div class="sidebar-cat-item" onclick="filterCat('Shoes')"><span class="cat-icon-emoji">👠</span> Shoes</div>
+      <div class="sidebar-cat-item" onclick="filterCat('Home')"><span class="cat-icon-emoji">🏠</span> Home & Kitchen</div>
+      <div class="sidebar-cat-item" onclick="filterCat('Beauty')"><span class="cat-icon-emoji">💄</span> Health & Beauty</div>
+      <div class="sidebar-cat-item" onclick="filterCat('Baby')"><span class="cat-icon-emoji">🍼</span> Baby & Kids</div>
+      <div class="sidebar-cat-item" onclick="filterCat('Sports')"><span class="cat-icon-emoji">🏋️</span> Sports & Outdoors</div>
+      <div class="sidebar-cat-item" onclick="filterCat('Automotive')"><span class="cat-icon-emoji">🚗</span> Automotive</div>
+      <div class="sidebar-cat-item" onclick="filterCat('Bags')"><span class="cat-icon-emoji">👜</span> Bags & Luggage</div>
+      <div class="sidebar-cat-item" onclick="filterCat('Watches')"><span class="cat-icon-emoji">⌚</span> Watches & Jewellery</div>
+      <div class="sidebar-cat-item" onclick="filterCat('Appliances')"><span class="cat-icon-emoji">🔌</span> Appliances</div>
+    </div>
+
+    <div class="banner-slides">
+      <div class="slide slide-1 active">
+        <div class="slide-content">
+          <div class="slide-tag">⚡ Flash Deal</div>
+          <div class="slide-title">Samsung Galaxy<br>A55 5G</div>
+          <div class="slide-sub">128GB · 6.6" Display · 50MP Camera</div>
+          <div class="slide-price">KSh 34,999 <small>KSh 52,000</small></div>
+          <button class="slide-btn" onclick="addToCart({name:'Samsung Galaxy A55 5G',price:34999,oldPrice:52000,emoji:'📱'})">Shop Now</button>
+        </div>
+        <div class="slide-img-area">📱</div>
+      </div>
+      <div class="slide slide-2">
+        <div class="slide-content">
+          <div class="slide-tag">🔥 Hot Deal</div>
+          <div class="slide-title">Hisense 43"<br>Smart TV 4K</div>
+          <div class="slide-sub">Android TV · Netflix · YouTube</div>
+          <div class="slide-price">KSh 29,999 <small>KSh 45,000</small></div>
+          <button class="slide-btn" onclick="addToCart({name:'Hisense 43\" Smart TV 4K',price:29999,oldPrice:45000,emoji:'📺'})">Shop Now</button>
+        </div>
+        <div class="slide-img-area">📺</div>
+      </div>
+      <div class="slide slide-3">
+        <div class="slide-content">
+          <div class="slide-tag">💎 Premium</div>
+          <div class="slide-title">Apple iPhone<br>15 Pro Max</div>
+          <div class="slide-sub">256GB · Titanium · A17 Pro Chip</div>
+          <div class="slide-price">KSh 189,999 <small>KSh 220,000</small></div>
+          <button class="slide-btn" onclick="addToCart({name:'Apple iPhone 15 Pro Max',price:189999,oldPrice:220000,emoji:'🍎'})">Buy Now</button>
+        </div>
+        <div class="slide-img-area">🍎</div>
+      </div>
+      <div class="dots">
+        <div class="dot active" onclick="goSlide(0)"></div>
+        <div class="dot" onclick="goSlide(1)"></div>
+        <div class="dot" onclick="goSlide(2)"></div>
+      </div>
+    </div>
+
+    <div class="sidebar-right">
+      <div class="promo-card" onclick="showToast('🎁 New user offers loaded! Get KSh 100 free voucher')">
+        <div class="emoji">🎁</div>
+        <p>New User Gift</p>
+        <small>KSh 100 Free Voucher</small>
+      </div>
+      <div class="promo-card" onclick="showToast('💰 You earned 50 coins today!')">
+        <div class="emoji">🪙</div>
+        <p>Daily Check-in</p>
+        <small>Earn Coins & Rewards</small>
+      </div>
+      <div class="promo-card" onclick="showToast('📦 Track your orders in real-time!')">
+        <div class="emoji">📦</div>
+        <p>Order Tracking</p>
+        <small>Real-time Updates</small>
+      </div>
+      <div class="promo-card" onclick="showToast('📱 Download app for exclusive deals!')">
+        <div class="emoji">📱</div>
+        <p>Download App</p>
+        <small>App-Exclusive Deals</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST BADGES -->
+  <div class="trust-row">
+    <div class="trust-item">
+      <div class="trust-icon">🚚</div>
+      <div class="trust-text"><h4>Fast Delivery</h4><p>Nairobi CBD same day</p></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">🔒</div>
+      <div class="trust-text"><h4>Secure Payments</h4><p>M-Pesa, Visa, Mastercard</p></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">↩️</div>
+      <div class="trust-text"><h4>Easy Returns</h4><p>7-day hassle-free return</p></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">🏅</div>
+      <div class="trust-text"><h4>Genuine Products</h4><p>1M+ verified listings</p></div>
+    </div>
+  </div>
+
+  <!-- BANNER ROW -->
+  <div class="banner-row" style="margin-bottom:16px;">
+    <div class="banner-item" style="background:linear-gradient(135deg,#e8233a,#ff6b35);" onclick="showToast('📱 Phones & Accessories')">📱 Phones Under<br>KSh 15,000</div>
+    <div class="banner-item" style="background:linear-gradient(135deg,#1a1a2e,#0f3460);" onclick="showToast('💻 Laptops section')">💻 Laptops &<br>Computers</div>
+    <div class="banner-item" style="background:linear-gradient(135deg,#6c3483,#2980b9);" onclick="showToast('👗 Fashion deals')">👗 Fashion<br>50% OFF</div>
+    <div class="banner-item" style="background:linear-gradient(135deg,#1e8449,#117864);" onclick="showToast('🏠 Home & Living')">🏠 Home &<br>Kitchen</div>
+  </div>
+
+  <!-- FLASH SALE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">
+        <span style="font-size:20px;">⚡</span>
+        <h2>Flash Sale</h2>
+        <span class="flash-badge">LIMITED TIME</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="countdown">
+          <span style="font-size:12px;color:#666;margin-right:4px;">Ends in</span>
+          <div class="count-block" id="h">02</div>
+          <span class="count-sep">:</span>
+          <div class="count-block" id="m">47</div>
+          <span class="count-sep">:</span>
+          <div class="count-block" id="s">33</div>
+        </div>
+        <span class="view-all">View All →</span>
+      </div>
+    </div>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-img"><div class="discount-tag">-80%</div><div class="wishlist-btn" onclick="toggleWishlist(this)">♡</div>⌚</div>
+        <div class="product-info">
+          <div class="product-name">6-in-1 Women's Watch Jewelry Set Earrings Rings Necklace Bracelet</div>
+          <div class="product-price">KSh 99 <span class="old-price">KSh 499</span></div>
+          <div class="product-rating"><span class="stars">★★★★</span> 4.2 (1.2k)</div>
+          <button class="add-cart" onclick="addToCart({name:'Women Watch Jewelry Set',price:99,oldPrice:499,emoji:'⌚'})">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><div class="discount-tag">-80%</div><div class="wishlist-btn" onclick="toggleWishlist(this)">♡</div>👜</div>
+        <div class="product-info">
+          <div class="product-name">Women Long Wallet Ladies Coin Purse Tri-fold Card Case</div>
+          <div class="product-price">KSh 99 <span class="old-price">KSh 450</span></div>
+          <div class="product-rating"><span class="stars">★★★★★</span> 4.8 (876)</div>
+          <button class="add-cart" onclick="addToCart({name:'Women Long Wallet',price:99,oldPrice:450,emoji:'👜'})">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><div class="discount-tag">-78%</div><div class="wishlist-btn" onclick="toggleWishlist(this)">♡</div>🍼</div>
+        <div class="product-info">
+          <div class="product-name">3pcs Baby Medicine Dispenser Anti-Choking Silicone Dropper</div>
+          <div class="product-price">KSh 89 <span class="old-price">KSh 400</span></div>
+          <div class="product-rating"><span class="stars">★★★★</span> 4.5 (432)</div>
+          <button class="add-cart" onclick="addToCart({name:'Baby Medicine Dispenser',price:89,oldPrice:400,emoji:'🍼'})">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><div class="discount-tag">-75%</div><div class="wishlist-btn" onclick="toggleWishlist(this)">♡</div>🍳</div>
+        <div class="product-info">
+          <div class="product-name">2PCS Cookware Wooden Handle Silicone Spatula Kitchen Non-Stick Set</div>
+          <div class="product-price">KSh 99 <span class="old-price">KSh 399</span></div>
+          <div class="product-rating"><span class="stars">★★★★</span> 4.3 (654)</div>
+          <button class="add-cart" onclick="addToCart({name:'Silicone Spatula Set',price:99,oldPrice:399,emoji:'🍳'})">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><div class="discount-tag">-53%</div><div class="wishlist-btn" onclick="toggleWishlist(this)">♡</div>💐</div>
+        <div class="product-info">
+          <div class="product-name">30ml x 3 Bottles Ladies Perfumes Eau De Parfum Long Lasting</div>
+          <div class="product-price">KSh 349 <span class="old-price">KSh 750</span></div>
+          <div class="product-rating"><span class="stars">★★★★★</span> 4.7 (2.1k)</div>
+          <button class="add-cart" onclick="addToCart({name:'Ladies Perfume Set 3x30ml',price:349,oldPrice:750,emoji:'💐'})">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOT CATEGORIES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title"><span style="font-size:20px;">🔥</span><h2>Hot Categories</h2></div>
+      <span class="view-all">See All →</span>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-pill" onclick="filterCat('Earphones')"><div class="cat-pill-icon">🎧</div><div class="cat-pill-label">Earphones</div></div>
+      <div class="cat-pill" onclick="filterCat('Men Shoes')"><div class="cat-pill-icon">👟</div><div class="cat-pill-label">Men Shoes</div></div>
+      <div class="cat-pill" onclick="filterCat('Personal Care')"><div class="cat-pill-icon">🧴</div><div class="cat-pill-label">Personal Care</div></div>
+      <div class="cat-pill" onclick="filterCat('Women Bags')"><div class="cat-pill-icon">👛</div><div class="cat-pill-label">Women Bags</div></div>
+      <div class="cat-pill" onclick="filterCat('Appliances')"><div class="cat-pill-icon">🔌</div><div class="cat-pill-label">Appliances</div></div>
+      <div class="cat-pill" onclick="filterCat('Phones')"><div class="cat-pill-icon">📱</div><div class="cat-pill-label">Phones</div></div>
+      <div class="cat-pill" onclick="filterCat('Women Accessories')"><div class="cat-pill-icon">💍</div><div class="cat-pill-label">Women Accessories</div></div>
+      <div class="cat-pill" onclick="filterCat('Kitchen')"><div class="cat-pill-icon">🍽️</div><div class="cat-pill-label">Kitchen</div></div>
+      <div class="cat-pill" onclick="filterCat('Refurb Phones')"><div class="cat-pill-icon">♻️</div><div class="cat-pill-label">Refurb Phones</div></div>
+      <div class="cat-pill" onclick="filterCat('Laptops')"><div class="cat-pill-icon">💻</div><div class="cat-pill-label">Laptops & Tablets</div></div>
+      <div class="cat-pill" onclick="filterCat('Smartwatches')"><div class="cat-pill-icon">⌚</div><div class="cat-pill-label">Smartwatches</div></div>
+      <div class="cat-pill" onclick="filterCat('Beauty')"><div class="cat-pill-icon">💄</div><div class="cat-pill-label">Beauty</div></div>
+      <div class="cat-pill" onclick="filterCat('Home')"><div class="cat-pill-icon">🛋️</div><div class="cat-pill-label">Home</div></div>
+      <div class="cat-pill" onclick="filterCat('Health Care')"><div class="cat-pill-icon">❤️‍🩹</div><div class="cat-pill-label">Health Care</div></div>
+      <div class="cat-pill" onclick="filterCat('TVs')"><div class="cat-pill-icon">📺</div><div class="cat-pill-label">TVs</div></div>
+      <div class="cat-pill" onclick="filterCat('Wigs')"><div class="cat-pill-icon">💇</div><div class="cat-pill-label">Wigs & Tools</div></div>
+      <div class="cat-pill" onclick="filterCat('Women Shoes')"><div class="cat-pill-icon">👡</div><div class="cat-pill-label">Women Shoes</div></div>
+      <div class="cat-pill" onclick="filterCat('Women Clothes')"><div class="cat-pill-icon">👘</div><div class="cat-pill-label">Women Clothes</div></div>
+      <div class="cat-pill" onclick="filterCat('Men Accessories')"><div class="cat-pill-icon">🕶️</div><div class="cat-pill-label">Men Accessories</div></div>
+      <div class="cat-pill" onclick="filterCat('Men Clothes')"><div class="cat-pill-icon">🧥</div><div class="cat-pill-label">Men Clothes</div></div>
+    </div>
+  </div>
+
+  <!-- RECOMMENDED -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title"><span style="font-size:20px;">✨</span><h2>Recommended for You</h2></div>
+      <span class="view-all">View All →</span>
+    </div>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-img"><div class="discount-tag">-45%</div><div class="wishlist-btn" onclick="toggleWishlist(this)">♡</div>🎧</div>
+        <div class="product-info">
+          <div class="product-name">Wireless Bluetooth Earbuds TWS 5.0 Noise Cancelling HiFi Stereo</div>
+          <div class="product-price">KSh 899 <span class="old-price">KSh 1,650</span></div>
+          <div class="product-rating"><span class="stars">★★★★</span> 4.4 (3.2k)</div>
+          <button class="add-cart" onclick="addToCart({name:'Wireless Bluetooth Earbuds',price:899,oldPrice:1650,emoji:'🎧'})">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><div class="discount-tag">-35%</div><div class="wishlist-btn" onclick="toggleWishlist(this)">♡</div>⌚</div>
+        <div class="product-info">
+          <div class="product-name">Smart Watch Fitness Tracker Heart Rate Monitor Blood Pressure</div>
+          <div class="product-price">KSh 1,299 <span class="old-price">KSh 1,999</span></div>
+          <div class="product-rating"><span class="stars">★★★★</span> 4.1 (891)</div>
+          <button class="add-cart" onclick="addToCart({name:'Smart Watch Fitness Tracker',price:1299,oldPrice:1999,emoji:'⌚'})">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><div class="discount-tag">-30%</div><div class="wishlist-btn" onclick="toggleWishlist(this)">♡</div>☕</div>
+        <div class="product-info">
+          <div class="product-name">1.7L Electric Kettle Stainless Steel Fast Boil Auto Shut-off</div>
+          <div class="product-price">KSh 1,599 <span class="old-price">KSh 2,299</span></div>
+          <div class="product-rating"><span class="stars">★★★★★</span> 4.6 (1.4k)</div>
+          <button class="add-cart" onclick="addToCart({name:'1.7L Electric Kettle',price:1599,oldPrice:2299,emoji:'☕'})">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><div class="discount-tag">-40%</div><div class="wishlist-btn" onclick="toggleWishlist(this)">♡</div>👟</div>
+        <div class="product-info">
+          <div class="product-name">Men's Lightweight Running Shoes Breathable Sport Sneakers</div>
+          <div class="product-price">KSh 1,899 <span class="old-price">KSh 3,200</span></div>
+          <div class="product-rating"><span class="stars">★★★★</span> 4.3 (567)</div>
+          <button class="add-cart" onclick="addToCart({name:'Men\'s Running Shoes',price:1899,oldPrice:3200,emoji:'👟'})">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><div class="discount-tag">-25%</div><div class="wishlist-btn" onclick="toggleWishlist(this)">♡</div>☀️</div>
+        <div class="product-info">
+          <div class="product-name">100W Portable Solar Panel Foldable Fast Charging for Camping</div>
+          <div class="product-price">KSh 8,499 <span class="old-price">KSh 11,299</span></div>
+          <div class="product-rating"><span class="stars">★★★★</span> 4.5 (234)</div>
+          <button class="add-cart" onclick="addToCart({name:'100W Portable Solar Panel',price:8499,oldPrice:11299,emoji:'☀️'})">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ELECTRONICS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title"><span style="font-size:20px;">📱</span><h2>Electronics & Gadgets</h2></div>
+      <span class="view-all">View All →</span>
+    </div>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-img"><div class="discount-tag">-20%</div><div class="wishlist-btn" onclick="toggleWishlist(this)">♡</div>📱</div>
+        <div class="product-info">
+          <div class="product-name">Tecno Spark 20 6.6" 8GB+256GB 50MP Triple Camera Android 13</div>
+          <div class="product-price">KSh 14,999 <span class="old-price">KSh 18,999</span></div>
+          <div class="product-rating"><span class="stars">★★★★</span> 4.2 (712)</div>
+          <button class="add-cart" onclick="addToCart({name:'Tecno Spark 20 8GB+256GB',price:14999,oldPrice:18999,emoji:'📱'})">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><div class="discount-tag">-18%</div><div class="wishlist-btn" onclick="toggleWishlist(this)">♡</div>📱</div>
+        <div class="product-info">
+          <div class="product-name">Infinix Note 30 Pro 6.78" 8GB+256GB 108MP AMOLED 45W Charge</div>
+          <div class="product-price">KSh 19,999 <span class="old-price">KSh 24,500</span></div>
+          <div class="product-rating"><span class="stars">★★★★★</span> 4.5 (1.1k)</div>
+          <button class="add-cart" onclick="addToCart({name:'Infinix Note 30 Pro',price:19999,oldPrice:24500,emoji:'📱'})">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><div class="discount-tag">-15%</div><div class="wishlist-btn" onclick="toggleWishlist(this)">♡</div>💻</div>
+        <div class="product-info">
+          <div class="product-name">HP 15 Laptop Intel Core i5 8GB RAM 512GB SSD Win11 15.6"</div>
+          <div class="product-price">KSh 54,999 <span class="old-price">KSh 64,999</span></div>
+          <div class="product-rating"><span class="stars">★★★★</span> 4.3 (345)</div>
+          <button class="add-cart" onclick="addToCart({name:'HP 15 Laptop Core i5 512GB SSD',price:54999,oldPrice:64999,emoji:'💻'})">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><div class="discount-tag">-38%</div><div class="wishlist-btn" onclick="toggleWishlist(this)">♡</div>🔊</div>
+        <div class="product-info">
+          <div class="product-name">Portable Bluetooth Speaker 30W Waterproof IPX7 Bass Boost 12hr</div>
+          <div class="product-price">KSh 2,499 <span class="old-price">KSh 3,999</span></div>
+          <div class="product-rating"><span class="stars">★★★★</span> 4.4 (892)</div>
+          <button class="add-cart" onclick="addToCart({name:'Bluetooth Speaker 30W IPX7',price:2499,oldPrice:3999,emoji:'🔊'})">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><div class="discount-tag">-30%</div><div class="wishlist-btn" onclick="toggleWishlist(this)">♡</div>🔋</div>
+        <div class="product-info">
+          <div class="product-name">20000mAh Power Bank 22.5W Fast Charging Dual USB-C LED Display</div>
+          <div class="product-price">KSh 1,799 <span class="old-price">KSh 2,599</span></div>
+          <div class="product-rating"><span class="stars">★★★★★</span> 4.6 (2.3k)</div>
+          <button class="add-cart" onclick="addToCart({name:'20000mAh Power Bank 22.5W',price:1799,oldPrice:2599,emoji:'🔋'})">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end main -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">Kili<span>mall</span></div>
+        <div class="footer-desc">Kenya's leading online shopping mall. Enriching lives for Africa since 2014. Over 1 million products across all categories.</div>
+        <div class="payment-icons">
+          <div class="payment-icon">M-PESA</div>
+          <div class="payment-icon">VISA</div>
+          <div class="payment-icon">Mastercard</div>
+          <div class="payment-icon">Airtel</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Service</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Track Order</a>
+        <a href="#">Returns & Refunds</a>
+        <a href="#">Contact Us</a>
+        <a href="#">FAQs</a>
+      </div>
+      <div class="footer-col">
+        <h4>About Kilimall</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Seller Center</a>
+        <a href="#">Advertise</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect With Us</h4>
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">Twitter / X</a>
+        <a href="#">YouTube</a>
+        <a href="#">TikTok</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Kilimall International Limited. All rights reserved.</span>
+      <div style="display:flex;gap:16px;">
+        <a href="#" style="color:#888;font-size:12px;">Privacy Policy</a>
+        <a href="#" style="color:#888;font-size:12px;">Terms of Use</a>
+        <a href="#" style="color:#888;font-size:12px;">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span id="toastMsg">Added to cart!</span></div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-header">
+    <h3>🛒 My Cart (<span id="drawerCartCount">0</span> items)</h3>
+    <button class="drawer-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItemsList"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-subtotal"><span>Subtotal</span><span id="cartSubtotal">KSh 0</span></div>
+    <div class="cart-subtotal"><span>Delivery</span><span id="cartDelivery">KSh 200</span></div>
+    <div class="cart-subtotal total"><span>Total</span><span id="cartTotal">KSh 0</span></div>
+    <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout →</button>
+    <button class="continue-btn" onclick="closeCart()">← Continue Shopping</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="checkout-modal" id="checkoutModal">
+  <div class="checkout-modal-bg" onclick="closeCheckout()"></div>
+  <div class="checkout-box">
+    <div class="checkout-header">
+      <h2>🛍️ Checkout</h2>
+      <button class="checkout-close" onclick="closeCheckout()">✕</button>
+    </div>
+
+    <!-- STEPS -->
+    <div class="checkout-steps">
+      <div class="checkout-step active" id="step-tab-1"><span class="step-num">1</span>Delivery</div>
+      <div class="checkout-step" id="step-tab-2"><span class="step-num">2</span>Payment</div>
+      <div class="checkout-step" id="step-tab-3"><span class="step-num">3</span>Review</div>
+    </div>
+
+    <div class="checkout-body">
+
+      <!-- STEP 1: DELIVERY -->
+      <div class="checkout-section active" id="checkout-step-1">
+        <div class="order-summary">
+          <h4>📦 Order Summary</h4>
+          <div id="checkoutOrderItems"></div>
+          <div class="order-line total"><span>Total</span><span id="checkoutOrderTotal">KSh 0</span></div>
+        </div>
+
+        <h4 style="font-size:14px;font-weight:700;margin-bottom:12px;">Delivery Method</h4>
+        <div class="delivery-options">
+          <div class="delivery-option selected" id="del-1" onclick="selectDelivery(1, 200)">
+            <div class="delivery-option-icon">🏠</div>
+            <div class="delivery-option-info"><strong>Home Delivery</strong><span>2–4 business days · Standard</span></div>
+            <div class="delivery-option-price">KSh 200</div>
+          </div>
+          <div class="delivery-option" id="del-2" onclick="selectDelivery(2, 0)">
+            <div class="delivery-option-icon">🏪</div>
+            <div class="delivery-option-info"><strong>Pick-up Station</strong><span>Collect from nearest station</span></div>
+            <div class="delivery-option-price">FREE</div>
+          </div>
+          <div class="delivery-option" id="del-3" onclick="selectDelivery(3, 500)">
+            <div class="delivery-option-icon">⚡</div>
+            <div class="delivery-option-info"><strong>Express Delivery</strong><span>Same day · Nairobi CBD only</span></div>
+            <div class="delivery-option-price">KSh 500</div>
+          </div>
+        </div>
+
+        <h4 style="font-size:14px;font-weight:700;margin-bottom:12px;">Delivery Details</h4>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" id="fname" placeholder="John" />
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" id="lname" placeholder="Doe" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="phone" placeholder="0712 345 678" />
+          <div class="form-note">We'll send order updates to this number via SMS</div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="john@example.com" />
+        </div>
+        <div class="form-group">
+          <label>County / City *</label>
+          <select id="county">
+            <option value="">Select County</option>
+            <option>Nairobi</option><option>Mombasa</option><option>Kisumu</option>
+            <option>Nakuru</option><option>Eldoret</option><option>Thika</option>
+            <option>Kisii</option><option>Nyeri</option><option>Meru</option>
+            <option>Kakamega</option><option>Machakos</option><option>Kitale</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Delivery Address / Landmark</label>
+          <textarea id="address" placeholder="e.g. CBD near Nation Centre, floor 2..."></textarea>
+        </div>
+        <div class="checkout-actions">
+          <button class="btn-next" onclick="goStep(2)">Continue to Payment →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: PAYMENT -->
+      <div class="checkout-section" id="checkout-step-2">
+        <div class="coupon-row">
+          <input type="text" id="couponInput" placeholder="Enter coupon code (try: SAVE100)" />
+          <button class="coupon-btn" onclick="applyCoupon()">Apply</button>
+        </div>
+        <div id="couponMsg" class="coupon-success" style="display:none;">✅ Coupon applied! KSh 100 discount.</div>
+
+        <h4 style="font-size:14px;font-weight:700;margin-bottom:12px;">Choose Payment Method</h4>
+        <div class="payment-options">
+          <div class="payment-option selected" id="pay-mpesa" onclick="selectPayment('mpesa')">
+            <div class="payment-option-icon">📲</div>
+            <div class="payment-option-name">M-Pesa</div>
+            <div class="payment-option-sub">Lipa Na M-Pesa</div>
+          </div>
+          <div class="payment-option" id="pay-card" onclick="selectPayment('card')">
+            <div class="payment-option-icon">💳</div>
+            <div class="payment-option-name">Debit/Credit Card</div>
+            <div class="payment-option-sub">Visa, Mastercard</div>
+          </div>
+          <div class="payment-option" id="pay-airtel" onclick="selectPayment('airtel')">
+            <div class="payment-option-icon">📡</div>
+            <div class="payment-option-name">Airtel Money</div>
+            <div class="payment-option-sub">Airtel Kenya</div>
+          </div>
+          <div class="payment-option" id="pay-cod" onclick="selectPayment('cod')">
+            <div class="payment-option-icon">💵</div>
+            <div class="payment-option-name">Cash on Delivery</div>
+            <div class="payment-option-sub">Pay when delivered</div>
+          </div>
+        </div>
+
+        <!-- M-PESA DETAILS -->
+        <div id="mpesa-details" class="mpesa-box">
+          <p>📲 M-Pesa Payment Instructions</p>
+          <div class="mpesa-note">
+            Enter your M-Pesa number below. You will receive a prompt on your phone to enter your PIN and confirm payment.<br><br>
+            <strong>Paybill:</strong> 522522 &nbsp;|&nbsp; <strong>Account:</strong> KILIMALL<br>
+            Or use <strong>Lipa Na M-Pesa</strong> — Till No. <strong>247247</strong>
+          </div>
+          <div class="form-group" style="margin-top:12px;">
+            <label>M-Pesa Number *</label>
+            <input type="tel" id="mpesaNum" placeholder="0712 345 678" />
+          </div>
+        </div>
+
+        <!-- CARD DETAILS -->
+        <div id="card-details" class="card-box" style="display:none;">
+          <div class="form-group">
+            <label>Card Number *</label>
+            <input type="text" id="cardNum" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Expiry Date *</label>
+              <input type="text" id="cardExp" placeholder="MM/YY" maxlength="5" />
+            </div>
+            <div class="form-group">
+              <label>CVV *</label>
+              <input type="text" id="cardCvv" placeholder="123" maxlength="3" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Name on Card *</label>
+            <input type="text" id="cardName" placeholder="JOHN DOE" />
+          </div>
+        </div>
+
+        <!-- COD / AIRTEL DETAILS -->
+        <div id="cod-details" style="display:none; padding:12px; background:#fff8e1; border:1px solid #ffe082; border-radius:8px; margin-top:10px; font-size:13px; color:#555; line-height:1.7;">
+          💵 <strong>Cash on Delivery</strong> — Pay the delivery person when your order arrives. A KSh 50 COD handling fee applies.
+        </div>
+        <div id="airtel-details" style="display:none; padding:12px; background:#fce4ec; border:1px solid #f48fb1; border-radius:8px; margin-top:10px; font-size:13px; color:#555; line-height:1.7;">
+          📡 <strong>Airtel Money</strong> — You'll receive a payment prompt on your Airtel line to confirm the transaction.
+          <div class="form-group" style="margin-top:10px;">
+            <label>Airtel Number *</label>
+            <input type="tel" id="airtelNum" placeholder="0733 123 456" />
+          </div>
+        </div>
+
+        <div class="checkout-actions">
+          <button class="btn-back" onclick="goStep(1)">← Back</button>
+          <button class="btn-next" onclick="goStep(3)">Review Order →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: REVIEW -->
+      <div class="checkout-section" id="checkout-step-3">
+        <div class="order-summary">
+          <h4>📦 Order Items</h4>
+          <div id="reviewItems"></div>
+        </div>
+
+        <div class="order-summary" style="margin-top:12px;">
+          <h4>📍 Delivery Details</h4>
+          <div id="reviewDelivery" style="font-size:13px; line-height:1.8; color:#444;"></div>
+        </div>
+
+        <div class="order-summary" style="margin-top:12px;">
+          <h4>💰 Payment Summary</h4>
+          <div id="reviewPayment" style="font-size:13px; line-height:1.8; color:#444;"></div>
+          <div class="order-line"><span>Subtotal</span><span id="reviewSubtotal">KSh 0</span></div>
+          <div class="order-line"><span>Delivery</span><span id="reviewDeliveryFee">KSh 200</span></div>
+          <div class="order-line" id="reviewDiscountRow" style="display:none;color:var(--green);"><span>Discount</span><span>-KSh 100</span></div>
+          <div class="order-line total"><span>Grand Total</span><span id="reviewTotal">KSh 0</span></div>
+        </div>
+
+        <div style="padding:10px 12px; background:#e8f5e9; border-radius:6px; font-size:12px; color:#2e7d32; margin-bottom:8px;">
+          🔒 Your payment information is encrypted and secure. By placing this order you agree to Kilimall's Terms of Service and Privacy Policy.
+        </div>
+
+        <div class="checkout-actions">
+          <button class="btn-back" onclick="goStep(2)">← Back</button>
+          <button class="btn-next green" onclick="placeOrder()">✅ Place Order</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: SUCCESS -->
+      <div class="checkout-section" id="checkout-step-4">
+        <div class="success-screen">
+          <div class="success-icon">🎉</div>
+          <h3>Order Placed Successfully!</h3>
+          <p>Thank you for shopping with Kilimall.</p>
+          <p>Your order has been received and is being processed.</p>
+          <div class="order-ref" id="orderRef">KLM-000000</div>
+          <p style="font-size:12px;color:#999;">SMS confirmation sent to your phone number</p>
+
+          <div class="tracking-steps">
+            <h4 style="font-size:13px;font-weight:700;margin-bottom:12px;">📦 Order Tracking</h4>
+            <div class="tracking-step">
+              <div class="tracking-dot done"></div>
+              <span><strong>Order Placed</strong> — Confirmed & Processing</span>
+            </div>
+            <div class="tracking-step">
+              <div class="tracking-dot current"></div>
+              <span><strong>Packed</strong> — Being prepared for dispatch</span>
+            </div>
+            <div class="tracking-step">
+              <div class="tracking-dot"></div>
+              <span><strong>Shipped</strong> — On the way to you</span>
+            </div>
+            <div class="tracking-step">
+              <div class="tracking-dot"></div>
+              <span><strong>Delivered</strong> — Arriving in 2–4 days</span>
+            </div>
+          </div>
+
+          <button class="checkout-btn" style="margin-top:4px;" onclick="closeCheckout(); clearCart();">Continue Shopping 🛍️</button>
+        </div>
+      </div>
+
+    </div><!-- end checkout-body -->
+  </div>
+</div>
+
+<script>
+  // =========== SLIDER ===========
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+  function goSlide(n) {
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+    currentSlide = n;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+  }
+  setInterval(() => goSlide((currentSlide + 1) % slides.length), 4000);
+
+  // =========== COUNTDOWN ===========
+  let endTime = Date.now() + (2 * 3600 + 47 * 60 + 33) * 1000;
+  function updateCountdown() {
+    const diff = Math.max(0, endTime - Date.now());
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('h').textContent = String(h).padStart(2, '0');
+    document.getElementById('m').textContent = String(m).padStart(2, '0');
+    document.getElementById('s').textContent = String(s).padStart(2, '0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // =========== TOAST ===========
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // =========== SEARCH ===========
+  function setSearch(term) {
+    document.getElementById('searchInput').value = term;
+    document.getElementById('searchInput').focus();
+  }
+  function handleSearch() {
+    const v = document.getElementById('searchInput').value.trim();
+    if (v) showToast('🔍 Searching for "' + v + '"...');
+  }
+  document.getElementById('searchInput').addEventListener('keypress', e => {
+    if (e.key === 'Enter') handleSearch();
+  });
+
+  // =========== NAV ===========
+  document.querySelectorAll('.nav-item').forEach(el => {
+    el.addEventListener('click', function() {
+      document.querySelectorAll('.nav-item').forEach(x => x.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // =========== WISHLIST ===========
+  function toggleWishlist(btn) {
+    btn.classList.toggle('active');
+    if (btn.classList.contains('active')) {
+      btn.textContent = '♥';
+      showToast('❤️ Added to Wishlist!');
+    } else {
+      btn.textContent = '♡';
+      showToast('💔 Removed from Wishlist');
+    }
+  }
+
+  function openWishlistToast() { showToast('❤️ Your wishlist is empty. Start saving items!'); }
+  function filterCat(name) { showToast('📂 Browsing: ' + name); }
+
+  // =========== CART ===========
+  let cart = [];
+
+  function fmt(n) { return 'KSh ' + n.toLocaleString(); }
+
+  function addToCart(product) {
+    const existing = cart.find(i => i.name === product.name);
+    if (existing) {
+      existing.qty++;
+      showToast('🛒 Qty updated: ' + product.name);
+    } else {
+      cart.push({ ...product, qty: 1 });
+      showToast('✅ Added: ' + product.name);
+    }
+    updateCartBadge();
+    renderCartItems();
+  }
+
+  function updateCartBadge() {
+    const total = cart.reduce((s, i) => s + i.qty, 0);
+    document.getElementById('cartCount').textContent = total;
+    document.getElementById('drawerCartCount').textContent = total;
+  }
+
+  function renderCartItems() {
+    const list = document.getElementById('cartItemsList');
+    const footer = document.getElementById('cartFooter');
+    if (cart.length === 0) {
+      list.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Your cart is empty</p><small>Browse products and add to cart</small></div>`;
+      footer.style.display = 'none';
+      return;
+    }
+    footer.style.display = 'block';
+    list.innerHTML = cart.map((item, i) => `
+      <div class="cart-item">
+        <div class="cart-item-icon">${item.emoji}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">${fmt(item.price * item.qty)}</div>
+          <div class="cart-qty">
+            <button class="qty-btn" onclick="changeQty(${i}, -1)">−</button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${i}, 1)">+</button>
+          </div>
+        </div>
+        <button class="cart-remove" onclick="removeItem(${i})" title="Remove">✕</button>
+      </div>
+    `).join('');
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const delivery = deliveryFee;
+    document.getElementById('cartSubtotal').textContent = fmt(subtotal);
+    document.getElementById('cartDelivery').textContent = delivery === 0 ? 'FREE' : fmt(delivery);
+    document.getElementById('cartTotal').textContent = fmt(subtotal + delivery);
+  }
+
+  function changeQty(i, delta) {
+    cart[i].qty = Math.max(1, cart[i].qty + delta);
+    updateCartBadge();
+    renderCartItems();
+  }
+
+  function removeItem(i) {
+    showToast('🗑️ Removed: ' + cart[i].name);
+    cart.splice(i, 1);
+    updateCartBadge();
+    renderCartItems();
+  }
+
+  function clearCart() {
+    cart = [];
+    updateCartBadge();
+    renderCartItems();
+  }
+
+  function openCart() {
+    renderCartItems();
+    document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('overlay').classList.add('open');
+  }
+
+  function closeCart() {
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('overlay').classList.remove('open');
+  }
+
+  // =========== CHECKOUT ===========
+  let currentCheckoutStep = 1;
+  let deliveryFee = 200;
+  let selectedPayment = 'mpesa';
+  let couponApplied = false;
+
+  function openCheckout() {
+    if (cart.length === 0) { showToast('🛒 Your cart is empty!'); return; }
+    closeCart();
+    renderCheckoutSummary();
+    document.getElementById('checkoutModal').classList.add('open');
+    goStep(1);
+  }
+
+  function closeCheckout() {
+    document.getElementById('checkoutModal').classList.remove('open');
+  }
+
+  function closeAll() {
+    closeCart();
+    closeCheckout();
+  }
+
+  function renderCheckoutSummary() {
+    const items = cart.map(item => `
+      <div class="order-item-row">
+        <div class="order-item-emoji">${item.emoji}</div>
+        <div class="order-item-details">
+          <strong>${item.name}</strong>
+          Qty: ${item.qty} × ${fmt(item.price)}
+        </div>
+        <div class="order-item-price">${fmt(item.price * item.qty)}</div>
+      </div>
+    `).join('');
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    document.getElementById('checkoutOrderItems').innerHTML = items;
+    document.getElementById('checkoutOrderTotal').textContent = fmt(subtotal + deliveryFee);
+  }
+
+  function goStep(n) {
+    // Validate step 1
+    if (n === 2) {
+      const fname = document.getElementById('fname').value.trim();
+      const lname = document.getElementById('lname').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const county = document.getElementById('county').value;
+      if (!fname || !lname || !phone || !county) {
+        showToast('⚠️ Please fill in all required fields');
+        return;
+      }
+    }
+    // Validate step 2
+    if (n === 3) {
+      if (selectedPayment === 'mpesa' && !document.getElementById('mpesaNum').value.trim()) {
+        showToast('⚠️ Please enter your M-Pesa number');
+        return;
+      }
+      if (selectedPayment === 'card') {
+        const num = document.getElementById('cardNum').value.trim();
+        const exp = document.getElementById('cardExp').value.trim();
+        const cvv = document.getElementById('cardCvv').value.trim();
+        const name = document.getElementById('cardName').value.trim();
+        if (!num || !exp || !cvv || !name) { showToast('⚠️ Please fill in all card details'); return; }
+      }
+      buildReview();
+    }
+
+    currentCheckoutStep = n;
+    document.querySelectorAll('.checkout-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('checkout-step-' + n).classList.add('active');
+    document.querySelectorAll('.checkout-step').forEach((t, i) => {
+      t.classList.remove('active', 'done');
+      if (i + 1 === n) t.classList.add('active');
+      else if (i + 1 < n) t.classList.add('done');
+    });
+    document.querySelector('.checkout-box').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function buildReview() {
+    // Items
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    document.getElementById('reviewItems').innerHTML = cart.map(item => `
+      <div class="order-item-row">
+        <div class="order-item-emoji">${item.emoji}</div>
+        <div class="order-item-details"><strong>${item.name}</strong>Qty: ${item.qty} × ${fmt(item.price)}</div>
+        <div class="order-item-price">${fmt(item.price * item.qty)}</div>
+      </div>
+    `).join('');
+
+    // Delivery info
+    const fname = document.getElementById('fname').value;
+    const lname = document.getElementById('lname').value;
+    const phone = document.getElementById('phone').value;
+    const email = document.getElementById('email').value;
+    const county = document.getElementById('county').value;
+    const address = document.getElementById('address').value;
+    const delLabel = deliveryFee === 0 ? 'Pick-up Station (FREE)' : deliveryFee === 500 ? 'Express Delivery (Same Day)' : 'Home Delivery (2–4 days)';
+    document.getElementById('reviewDelivery').innerHTML =
+      `<strong>${fname} ${lname}</strong><br>${phone}${email ? ' · ' + email : ''}<br>${address ? address + ', ' : ''}${county}<br>📦 ${delLabel}`;
+
+    // Payment info
+    const payLabels = { mpesa: '📲 M-Pesa — ' + (document.getElementById('mpesaNum').value || ''), card: '💳 Card — **** **** **** ' + (document.getElementById('cardNum').value.slice(-4) || '????'), airtel: '📡 Airtel Money — ' + (document.getElementById('airtelNum').value || ''), cod: '💵 Cash on Delivery' };
+    document.getElementById('reviewPayment').innerHTML = payLabels[selectedPayment];
+
+    const discount = couponApplied ? 100 : 0;
+    document.getElementById('reviewSubtotal').textContent = fmt(subtotal);
+    document.getElementById('reviewDeliveryFee').textContent = deliveryFee === 0 ? 'FREE' : fmt(deliveryFee);
+    document.getElementById('reviewDiscountRow').style.display = couponApplied ? 'flex' : 'none';
+    document.getElementById('reviewTotal').textContent = fmt(subtotal + deliveryFee - discount);
+  }
+
+  function placeOrder() {
+    const ref = 'KLM-' + String(Math.floor(100000 + Math.random() * 900000));
+    document.getElementById('orderRef').textContent = ref;
+    document.querySelectorAll('.checkout-step').forEach(t => { t.classList.remove('active'); t.classList.add('done'); });
+    document.querySelectorAll('.checkout-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('checkout-step-4').classList.add('active');
+    showToast('🎉 Order placed! Ref: ' + ref);
+  }
+
+  function selectDelivery(n, fee) {
+    deliveryFee = fee;
+    document.querySelectorAll('.delivery-option').forEach((d, i) => d.classList.toggle('selected', i + 1 === n));
+    document.getElementById('cartDelivery').textContent = fee === 0 ? 'FREE' : fmt(fee);
+    renderCheckoutSummary();
+  }
+
+  function selectPayment(method) {
+    selectedPayment = method;
+    ['mpesa','card','airtel','cod'].forEach(m => {
+      document.getElementById('pay-' + m).classList.toggle('selected', m === method);
+      const box = document.getElementById(m + '-details');
+      if (box) box.style.display = m === method ? 'block' : 'none';
+    });
+  }
+
+  function applyCoupon() {
+    const code = document.getElementById('couponInput').value.trim().toUpperCase();
+    const msg = document.getElementById('couponMsg');
+    if (code === 'SAVE100') {
+      couponApplied = true;
+      msg.style.display = 'block';
+      showToast('🎟️ Coupon SAVE100 applied! KSh 100 off.');
+    } else {
+      couponApplied = false;
+      msg.style.display = 'none';
+      showToast('❌ Invalid coupon code. Try SAVE100.');
+    }
+  }
+
+  function formatCard(input) {
+    let v = input.value.replace(/\D/g, '').substring(0, 16);
+    input.value = v.replace(/(.{4})/g, '$1 ').trim();
+  }
+</script>
+</body>
+</html>
